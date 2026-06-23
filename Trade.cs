@@ -184,7 +184,7 @@ namespace Oxide.Plugins
         private void OnServerInitialized()
         {
             // Cleanup old sessions periodically
-            InvokeRepeating("CleanupExpiredSessions", 30f, 30f);
+            timer.Repeat(30f, 0, CleanupExpiredSessions);
         }
 
         #endregion
